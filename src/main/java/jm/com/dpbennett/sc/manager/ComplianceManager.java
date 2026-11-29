@@ -1275,8 +1275,8 @@ public class ComplianceManager extends GeneralManager
         return getComplianceSurveys().size();
     }
 
-    public void editCurrentFactoryInspection() {
-        editFactoryInspection();
+    public void editCurrentFactoryInspection(String dialog) {
+        editFactoryInspection(dialog);
     }
 
     public Boolean getIsActiveMarketProductsOnly() {
@@ -1356,7 +1356,7 @@ public class ComplianceManager extends GeneralManager
 
     }
 
-    public void editFactoryInspection() {
+    public void editFactoryInspection(String dialog) {
 
         DialogFrameworkOptions options = DialogFrameworkOptions.builder()
                 .modal(true)
@@ -1371,7 +1371,7 @@ public class ComplianceManager extends GeneralManager
                 .iframeStyleClass("max-w-screen")
                 .build();
 
-        PrimeFaces.current().dialog().openDynamic("/compliance/factory/factoryInspectionDialog", options, null);
+        PrimeFaces.current().dialog().openDynamic("/compliance/factory/" + dialog, options, null);
 
     }
 
@@ -2074,13 +2074,13 @@ public class ComplianceManager extends GeneralManager
         openSurveysBrowser();
     }
 
-    public void createNewComplaint() {
+    public void createNewComplaint(String dialog) {
 
         currentComplaint = new Complaint();
         currentComplaint.setDateReceived(new Date());
         currentComplaint.setEnteredBy(getUserEmployee());
 
-        editComplaint();
+        editComplaint(dialog);
 
         openComplaintsBrowser();
     }
@@ -2540,7 +2540,7 @@ public class ComplianceManager extends GeneralManager
         openComplianceSurvey();
     }
 
-    public void editComplaint() {
+    public void editComplaint(String dialog) {
 
         DialogFrameworkOptions options = DialogFrameworkOptions.builder()
                 .modal(true)
@@ -2555,7 +2555,7 @@ public class ComplianceManager extends GeneralManager
                 .iframeStyleClass("max-w-screen")
                 .build();
 
-        PrimeFaces.current().dialog().openDynamic("/compliance/complaint/complaintDialog", options, null);
+        PrimeFaces.current().dialog().openDynamic("/compliance/complaint/" + dialog, options, null);
 
     }
 
@@ -3526,7 +3526,7 @@ public class ComplianceManager extends GeneralManager
         this.complaintSearchText = complaintSearchText;
     }
 
-    public void createNewFactoryInspection() {
+    public void createNewFactoryInspection(String dialog) {
         currentFactoryInspection = new FactoryInspection();
         currentFactoryInspection.setInspectionDate(new Date());
         currentFactoryInspection.setWorkProgress("Completed");
@@ -3546,7 +3546,7 @@ public class ComplianceManager extends GeneralManager
 
         currentFactoryInspection.setAssignedInspector(getUserEmployee());
 
-        editFactoryInspection();
+        editFactoryInspection(dialog);
 
         openFactoryInspectionBrowser();
     }
