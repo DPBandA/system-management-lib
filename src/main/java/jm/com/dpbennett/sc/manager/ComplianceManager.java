@@ -1337,7 +1337,7 @@ public class ComplianceManager extends GeneralManager
         currentComplianceSurvey.setIsDirty(true);
     }
 
-    public void openComplianceSurvey() {
+    public void openComplianceSurvey(String dialog) {
 
         DialogFrameworkOptions options = DialogFrameworkOptions.builder()
                 .modal(true)
@@ -1352,7 +1352,7 @@ public class ComplianceManager extends GeneralManager
                 .iframeStyleClass("max-w-screen")
                 .build();
 
-        PrimeFaces.current().dialog().openDynamic("/compliance/survey/surveyDialog", options, null);
+        PrimeFaces.current().dialog().openDynamic("/compliance/survey/" + dialog, options, null);
 
     }
 
@@ -1413,7 +1413,7 @@ public class ComplianceManager extends GeneralManager
 
     }
 
-    public void openDocumentStandardDialog() {
+    public void openDocumentStandardDialog(String dialog) {
 
         DialogFrameworkOptions options = DialogFrameworkOptions.builder()
                 .modal(true)
@@ -1428,7 +1428,7 @@ public class ComplianceManager extends GeneralManager
                 .iframeStyleClass("max-w-screen")
                 .build();
 
-        PrimeFaces.current().dialog().openDynamic("/compliance/standard/documentStandardDialog", options, null);
+        PrimeFaces.current().dialog().openDynamic("/compliance/standard/" + dialog, options, null);
 
     }
 
@@ -2061,7 +2061,7 @@ public class ComplianceManager extends GeneralManager
         this.currentComplaint = currentComplaint;
     }
 
-    public void createNewComplianceSurvey() {
+    public void createNewComplianceSurvey(String dialog) {
 
         currentComplianceSurvey = new ComplianceSurvey();
         currentComplianceSurvey.setSurveyLocationType("Commercial Marketplace");
@@ -2069,7 +2069,7 @@ public class ComplianceManager extends GeneralManager
         currentComplianceSurvey.setDateOfSurvey(new Date());
         currentComplianceSurvey.setInspector(getUserEmployee());
 
-        editComplianceSurvey();
+        editComplianceSurvey(dialog);
 
         openSurveysBrowser();
     }
@@ -2536,8 +2536,8 @@ public class ComplianceManager extends GeneralManager
         }
     }
 
-    public void editComplianceSurvey() {
-        openComplianceSurvey();
+    public void editComplianceSurvey(String dialog) {
+        openComplianceSurvey(dialog);
     }
 
     public void editComplaint(String dialog) {
@@ -3389,18 +3389,18 @@ public class ComplianceManager extends GeneralManager
         this.currentDocumentStandard = currentDocumentStandard;
     }
 
-    public void createNewDocumentStandard() {
+    public void createNewDocumentStandard(String dialog) {
         currentDocumentStandard = new DocumentStandard();
 
-        openDocumentStandardDialog();
+        openDocumentStandardDialog(dialog);
 
         openStandardsBrowser();
     }
 
-    public void createNewDocumentStandardInDialog() {
+    public void createNewDocumentStandardInDialog(String dialog) {
         currentDocumentStandard = new DocumentStandard();
 
-        openDocumentStandardDialog();
+        openDocumentStandardDialog(dialog);
 
     }
 
@@ -3450,8 +3450,8 @@ public class ComplianceManager extends GeneralManager
         return getDocumentStandards().size();
     }
 
-    public void editCurrentDocumentStandard() {
-        openDocumentStandardDialog();
+    public void editCurrentDocumentStandard(String dialog) {
+        openDocumentStandardDialog(dialog);
     }
 
     public void editCurrentProductInspection() {

@@ -637,17 +637,17 @@ public class LegalMetrologyManager extends GeneralManager implements Serializabl
         PrimeFacesUtils.closeDialog(null);
     }
 
-    public void createNewScale() {
+    public void createNewScale(String dialog) {
 
         currentScale = new Scale();
 
         openScaleBrowser();
 
-        editScale();
+        editScale(dialog);
 
     }
 
-    public void createNewPetrolStation() {
+    public void createNewPetrolStation(String dialog) {
 
         currentPetrolStation = new PetrolStation();
 
@@ -667,7 +667,7 @@ public class LegalMetrologyManager extends GeneralManager implements Serializabl
 
         currentPetrolStation.getPetrolPumps().add(pump);
 
-        editPetrolStation();
+        editPetrolStation(dialog);
 
         openPetrolStationBrowser();
 
@@ -801,7 +801,7 @@ public class LegalMetrologyManager extends GeneralManager implements Serializabl
 
     }
 
-    public void editPetrolPump() {
+    public void editPetrolPump(String dialog) {
 
         DialogFrameworkOptions options = DialogFrameworkOptions.builder()
                 .modal(true)
@@ -816,7 +816,7 @@ public class LegalMetrologyManager extends GeneralManager implements Serializabl
                 .iframeStyleClass("max-w-screen")
                 .build();
 
-        PrimeFaces.current().dialog().openDynamic("/legalmet/petrolPumpDialog",
+        PrimeFaces.current().dialog().openDynamic("/legalmet/" + dialog,
                 options, null);
 
     }
@@ -860,7 +860,7 @@ public class LegalMetrologyManager extends GeneralManager implements Serializabl
 //                options, null);
     }
 
-    public void editPetrolStation() {
+    public void editPetrolStation(String dialog) {
 
         DialogFrameworkOptions options = DialogFrameworkOptions.builder()
                 .modal(true)
@@ -875,12 +875,12 @@ public class LegalMetrologyManager extends GeneralManager implements Serializabl
                 .iframeStyleClass("max-w-screen")
                 .build();
 
-        PrimeFaces.current().dialog().openDynamic("/legalmet/petrolStationDialog",
+        PrimeFaces.current().dialog().openDynamic("/legalmet/" + dialog,
                 options, null);
 
     }
 
-    public void editScale() {
+    public void editScale(String dialog) {
 
         DialogFrameworkOptions options = DialogFrameworkOptions.builder()
                 .modal(true)
@@ -895,7 +895,7 @@ public class LegalMetrologyManager extends GeneralManager implements Serializabl
                 .iframeStyleClass("max-w-screen")
                 .build();
 
-        PrimeFaces.current().dialog().openDynamic("/legalmet/scaleDialog",
+        PrimeFaces.current().dialog().openDynamic("/legalmet/" + dialog,
                 options, null);
 
     }
@@ -925,12 +925,13 @@ public class LegalMetrologyManager extends GeneralManager implements Serializabl
 
     }
 
-    public void createNewPump() {
+    public void createNewPump(String dialog) {
 
         currentPetrolPump = new PetrolPump();
         currentPetrolPump.setOwnerId(getCurrentPetrolStation().getId());
         add = true;
-        editPetrolPump();
+        
+        editPetrolPump(dialog);
 
     }
 
