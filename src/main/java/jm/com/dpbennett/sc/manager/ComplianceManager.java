@@ -59,6 +59,7 @@ import jm.com.dpbennett.business.entity.sc.FactoryInspection;
 import jm.com.dpbennett.business.entity.sc.FactoryInspectionComponent;
 import jm.com.dpbennett.business.entity.fm.MarketProduct;
 import jm.com.dpbennett.business.entity.hrm.Business;
+import jm.com.dpbennett.business.entity.hrm.Department;
 import jm.com.dpbennett.business.entity.hrm.Manufacturer;
 import jm.com.dpbennett.business.entity.sm.SequenceNumber;
 import jm.com.dpbennett.business.entity.sm.SystemOption;
@@ -1159,13 +1160,17 @@ public class ComplianceManager extends GeneralManager
         int maxResult = SystemOption.getInteger(
                 getSystemManager().getEntityManager1(),
                 "maxSearchResults");
+        Department userDept = getUserEmployee().getDepartment();
 
         try {
 
-            List<Job> foundJobs = Job.findAllByJobNumber(getJobManager().getEntityManager1(), query, maxResult);
+            List<Job> foundJobs = Job.findAllByJobNumber(getJobManager().getEntityManager1(),
+                    query, maxResult);
 
-            for (Job job : foundJobs) {
-                jobNumbers.add(job.getJobNumber());
+            for (Job foundJob : foundJobs) {
+                if (Objects.equals(userDept.getId(), foundJob.getDepartment().getId())) {
+                    jobNumbers.add(foundJob.getJobNumber());
+                }
             }
 
             return jobNumbers;

@@ -1162,8 +1162,12 @@ public class JobManager extends GeneralManager
 
             searchTypes.add(new SelectItem("My jobs", "My jobs"));
             searchTypes.add(new SelectItem("My department's jobs", "My department's jobs"));
-            searchTypes.add(new SelectItem("My dept's proforma invoices",
-                    "My dept's proforma invoices"));
+
+            if (getUser().can("AddProformaInvoice")) {
+
+                searchTypes.add(new SelectItem("My dept's proforma invoices",
+                        "My dept's proforma invoices"));
+            }
 
             if (getSearchType() == null) {
                 setSearchType("My jobs");
