@@ -116,6 +116,8 @@ public class InventoryManager extends GeneralManager implements Serializable {
 
     @Override
     public void openMainViewTab(String title) {
+        
+        getSystemManager().getMainTabView().openTab(title);
 
         getSystemManager().setDefaultCommandTarget(":dashboardForm:dashboardAccordion:imSearchButton");
 
